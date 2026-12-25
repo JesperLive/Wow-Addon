@@ -65,13 +65,15 @@ local function ExtractSpellName(step)
     return s
 end
 
--- Extract clean spell name from a sequence text line, stripping annotations like (interval:N) and [dupe]
+-- Extract clean spell name from a sequence text line, stripping annotations like (interval:N) and [dupe].
+-- The line's own command is noted, so the step is not turned into a /cast when it is written out again.
 local function ExtractSpellFromSeqLine(line)
     local name = line:match("%[combat%] (.+)")
     if name then
         name = name:gsub(" %(interval:%d+%)", "")
         name = name:gsub(" %[dupe%]", "")
         name = name:match("^%s*(.-)%s*$")
+        Addon.NoteStepCommand(name, line:match("/(%a+)%s+%[combat%]"))
     end
     return name
 end

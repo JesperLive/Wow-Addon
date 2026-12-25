@@ -273,7 +273,7 @@ local function IterateSequence(seqText, castCounts, damageData, duration)
     lines[#lines+1] = "Reset: combat/target"
     lines[#lines+1] = ""
     for i, s in ipairs(expanded) do
-        lines[#lines+1] = string.format("%2d. /cast [combat] %s", i, s)
+        lines[#lines+1] = string.format("%2d. %s [combat] %s", i, GetActionPrefix(s), s)
     end
     local newText = table.concat(lines, "\n")
     local importStr, actionMacros

@@ -682,6 +682,13 @@ Addon.GenerateSuggestedSequence = function(castCounts, damageData, buffUptime, d
             DebugLog("info", "suggest-seq", string.format("forced back missing spell: %s", e.name))
         end
     end
+    -- The same for a trinket slot or another step with its own command: it has no cast data, so baseEntries does not hold it
+    for _, name in ipairs(seedSteps or {}) do
+        if not seenUniq[name] and not neverSet[name] and Addon.StepCommand(name) then
+            seenUniq[name] = true
+            table.insert(uniqueOrder, name)
+        end
+    end
 
     -- ponytail: dedup only against last entry to prevent consecutive repeats
     if priorHistory and #priorHistory > 0 then

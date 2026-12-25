@@ -71,6 +71,8 @@ end
 
 local function IsValidMacroSpell(spellName)
     if not spellName then return false end
+    -- A trinket slot, or a step the text gave a command of its own: no spell to look up, and it stays.
+    if Addon.StepCommand(spellName) and not Addon.ROTATION_EXCLUDE[spellName] then return true end
     if _validSpellCache[spellName] ~= nil then return _validSpellCache[spellName] end
     if Addon.ROTATION_EXCLUDE[spellName] then _validSpellCache[spellName] = false; return false end
     local itemID = SafeGetItemInfoInstant(spellName)
@@ -263,8 +265,9 @@ Addon.ScanPlayerTalents = function()
     return talentedSpells, modifiedSpells, heroTalentName
 end
 
--- Returns the appropriate macro command prefix for a given action.
--- Uses /use for items (trinkets, potions, etc.), /cast for spells.
+-- Returns the appropriate macro command prefix for a given action: the command the step was
+-- written with when it had one (Addon.StepCommand), else /use for items (trinkets, potions,
+-- etc.) and /cast for spells.
 -- Steps are standard WoW macro strings and support ALL conditionals:
 --   [combat] [nocombat] [known:Spell] [mod:ctrl/shift/alt]
 --   [@focus] [@mouseover] [@player] [@cursor]
@@ -281,6 +284,8 @@ end
 -- Generate item step macro:       /use [combat] TrinketName
 -- Generate known-conditional:     /cast [known:AbilityName,combat] AbilityName
 local function GetActionPrefix(name)
+    local written = Addon.StepCommand(name)
+    if written then return written end
     if SafeGetItemInfo(name) then return "/use" end
     return "/cast"
 end
