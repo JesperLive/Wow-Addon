@@ -810,9 +810,9 @@ Addon.GenerateSuggestedSequence = function(castCounts, damageData, buffUptime, d
     -- Plain-text sequence
     local classFilename = select(2, UnitClass("player")) or "Unknown"
     local specName = ""
-    local spec = GetSpecialization()
+    local spec = C_SpecializationInfo.GetSpecialization()
     if spec then
-        specName = select(2, GetSpecializationInfo(spec)) or ""
+        specName = select(2, C_SpecializationInfo.GetSpecializationInfo(spec)) or ""
     end
     local heroTalentName = nil
     do

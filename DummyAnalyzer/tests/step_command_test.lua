@@ -34,8 +34,10 @@ env.tinsert = table.insert
 env.CreateFrame = function() return widget() end
 env.UnitClass = function() return "Mage", "MAGE", 8 end
 env.UnitGUID = function() return "Player-1" end
-env.GetSpecialization = function() return 2 end
-env.GetSpecializationInfo = function() return 63, "Fire" end
+env.C_SpecializationInfo = {
+	GetSpecialization = function() return 2 end,
+	GetSpecializationInfo = function() return 63, "Fire" end,
+}
 env.GetInventoryItemLink = function() return nil end
 env.C_Timer = { After = function() end }
 env.C_ClassTalents = { GetActiveHeroTalentSpec = function() end, GetActiveConfigID = function() end }

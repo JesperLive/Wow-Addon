@@ -263,8 +263,8 @@ local function IterateSequence(seqText, castCounts, damageData, duration)
     local expanded = expandSteps(newOrder)
     -- Generate output text
     local classF = select(2, UnitClass("player")) or "Unknown"
-    local spec = GetSpecialization()
-    local specN = spec and (select(2, GetSpecializationInfo(spec)) or "") or ""
+    local spec = C_SpecializationInfo.GetSpecialization()
+    local specN = spec and (select(2, C_SpecializationInfo.GetSpecializationInfo(spec)) or "") or ""
     local lines = {}
     lines[#lines+1] = "=== Iterated Sequence ==="
     lines[#lines+1] = string.format("Spec: %s %s", classF, specN)

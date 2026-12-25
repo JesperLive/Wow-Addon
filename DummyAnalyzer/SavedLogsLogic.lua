@@ -356,8 +356,8 @@ local function SaveCurrentLog()
     for s in pairs(modSpells) do modSpellsList[#modSpellsList + 1] = s end
 
     -- Resolve specialization name for spec grouping (nil-safe)
-    local specIndex = GetSpecialization()
-    local specName = specIndex and select(2, GetSpecializationInfo(specIndex)) or ""
+    local specIndex = C_SpecializationInfo.GetSpecialization()
+    local specName = specIndex and select(2, C_SpecializationInfo.GetSpecializationInfo(specIndex)) or ""
     if not specName or type(specName) ~= "string" or IsSecretValue(specName) then specName = "" end
 
     local log = {

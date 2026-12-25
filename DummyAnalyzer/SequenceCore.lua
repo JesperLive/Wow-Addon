@@ -141,7 +141,7 @@ local function IsTrackableCast(spellName)
             local spellID = info.spellID or info.id
             if spellID then
                 -- Spells in the player's spellbook are castable
-                if IsPlayerSpell(spellID) then return true end
+                if C_SpellBook.IsSpellKnown(spellID) then return true end
                 -- Spells with a cast time are deliberate casts
                 if info.castTime and info.castTime > 0 then return true end
                 -- Not in spellbook, no cast time → proc or passive effect
@@ -366,9 +366,9 @@ Addon.GenerateEMSSequence = function(castCounts, damageData, ensureSpells, buffU
     if #sorted == 0 then return "No castable spells found." end
     local classFilename = select(2, UnitClass("player")) or "Unknown"
     local specName = ""
-    local spec = GetSpecialization()
+    local spec = C_SpecializationInfo.GetSpecialization()
     if spec then
-        specName = select(2, GetSpecializationInfo(spec)) or ""
+        specName = select(2, C_SpecializationInfo.GetSpecializationInfo(spec)) or ""
     end
     -- Identify high-frequency spells for interleave (top third by cast count with >5 casts)
     local maxCount = sorted[1] and sorted[1].count or 1
